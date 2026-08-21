@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Sahayak - Disaster AI Assistant</title>
+
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <div class="container">
+
+        <header>
+            <h1>🚨 Sahayak</h1>
+            <p>AI-Powered Disaster Assistance</p>
+        </header>
+
+        <main>
+
+            <div class="card">
+
+                <h2>Check Disaster Risk</h2>
+                <p class="subtitle">
+                    Enter the current disaster information
+                </p>
+
+                <label>Disaster Type</label>
+                <select id="disaster">
+                    <option value="flood">Flood</option>
+                    <option value="earthquake">Earthquake</option>
+                    <option value="cyclone">Cyclone</option>
+                    <option value="fire">Fire</option>
+                </select>
+
+                <label>Location</label>
+                <input
+                    type="text"
+                    id="location"
+                    placeholder="Enter location"
+                >
+
+                <label>Severity</label>
+                <select id="severity">
+                    <option value="low">Low</option>
+                    <option value="medium">Medium</option>
+                    <option value="high">High</option>
+                </select>
+
+                <button onclick="checkRisk()">
+                    Check Risk
+                </button>
+
+            </div>
+
+
+            <div id="result" class="result hidden">
+
+                <h2>🛡️ Sahayak Response</h2>
+
+                <div id="risk"></div>
+
+                <h3>📍 Location</h3>
+                <p id="resultLocation"></p>
+
+                <h3>⚠️ Reason</h3>
+                <p id="reason"></p>
+
+                <h3>🚨 Safety Actions</h3>
+                <ul id="actions"></ul>
+
+            </div>
+
+        </main>
+
+        <footer>
+            <p>Sahayak • AI for Public Good</p>
+        </footer>
+
+    </div>
+
+    <script src="script.js"></script>
+
+</body>
+</html>
