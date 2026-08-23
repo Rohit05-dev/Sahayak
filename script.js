@@ -1,11 +1,16 @@
 async function checkRisk() {
 
-    const disaster = document.getElementById("disaster").value;
     const location = document.getElementById("location").value;
-    const severity = document.getElementById("severity").value;
+    const rainfall = document.getElementById("rainfall").value;
+    const waterLevel = document.getElementById("waterLevel").value;
 
     if (location.trim() === "") {
         alert("Please enter a location.");
+        return;
+    }
+
+    if (rainfall === "" || waterLevel === "") {
+        alert("Please enter both rainfall and water level.");
         return;
     }
 
@@ -17,9 +22,10 @@ async function checkRisk() {
                 "Content-Type": "application/json"
             },
             body: JSON.stringify({
-                disaster: disaster,
                 location: location,
-                severity: severity
+                rainfall_mm: parseFloat(rainfall),
+                water_level_m: parseFloat(waterLevel),
+                disaster: "flood"
             })
         });
 
@@ -44,7 +50,7 @@ async function checkRisk() {
         document.getElementById("reason").textContent =
             data.reason;
 
-        // Display actions
+        // Display actions (each is an object with a source citation)
         const actionsList = document.getElementById("actions");
 
         actionsList.innerHTML = "";
@@ -53,8 +59,15 @@ async function checkRisk() {
 
             const li = document.createElement("li");
 
-            li.textContent = action;
+            const actionText = document.createElement("span");
+            actionText.textContent = action.action;
 
+            const citation = document.createElement("span");
+            citation.className = "citation";
+            citation.textContent = ` (Source: ${action.source}, p.${action.page})`;
+
+            li.appendChild(actionText);
+            li.appendChild(citation);
             actionsList.appendChild(li);
 
         });

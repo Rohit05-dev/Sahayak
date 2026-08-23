@@ -6,7 +6,7 @@
 
     <title>Sahayak - Disaster AI Assistant</title>
 
-    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="/static/style.css">
 </head>
 
 <body>
@@ -22,18 +22,10 @@
 
             <div class="card">
 
-                <h2>Check Disaster Risk</h2>
+                <h2>Check Flood Risk</h2>
                 <p class="subtitle">
-                    Enter the current disaster information
+                    Enter current rainfall and river conditions
                 </p>
-
-                <label>Disaster Type</label>
-                <select id="disaster">
-                    <option value="flood">Flood</option>
-                    <option value="earthquake">Earthquake</option>
-                    <option value="cyclone">Cyclone</option>
-                    <option value="fire">Fire</option>
-                </select>
 
                 <label>Location</label>
                 <input
@@ -42,12 +34,22 @@
                     placeholder="Enter location"
                 >
 
-                <label>Severity</label>
-                <select id="severity">
-                    <option value="low">Low</option>
-                    <option value="medium">Medium</option>
-                    <option value="high">High</option>
-                </select>
+                <label>Rainfall (mm)</label>
+                <input
+                    type="number"
+                    id="rainfall"
+                    placeholder="e.g. 180"
+                    min="0"
+                >
+
+                <label>River Water Level (m)</label>
+                <input
+                    type="number"
+                    id="waterLevel"
+                    placeholder="e.g. 6.5"
+                    min="0"
+                    step="0.1"
+                >
 
                 <button onclick="checkRisk()">
                     Check Risk
@@ -81,7 +83,7 @@
 
     </div>
 
-    <script src="script.js"></script>
+    <script src="/static/script.js"></script>
 
 </body>
 </html>

@@ -120,6 +120,14 @@ button:hover {
     margin: 10px 0;
 }
 
+.citation {
+    display: block;
+    color: #64748b;
+    font-size: 13px;
+    font-style: italic;
+    margin-top: 2px;
+}
+
 .hidden {
     display: none;
 }
