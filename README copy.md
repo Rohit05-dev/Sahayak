@@ -20,7 +20,7 @@ call each other — not placeholders.
 ```bash
 pip install -r requirements.txt
 export GEMINI_API_KEY="your-key-here"
-uvicorn main:app --reload
+uvicorn main:app --reload --port 8001
 ```
 
 Then open `index.html` in a browser (or serve it) — it points at
