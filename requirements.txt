@@ -2,3 +2,5 @@ pypdf
 scikit-learn
 joblib
 requests
+uvicorn
+fastapi

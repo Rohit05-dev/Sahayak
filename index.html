@@ -3,82 +3,129 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sahayak — Disaster AI Assistant</title>
 
-    <title>Sahayak - Disaster AI Assistant</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Oswald:wght@500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
 
     <link rel="stylesheet" href="/static/style.css">
 </head>
-
 <body>
 
-    <div class="container">
+    <div class="grid-bg" aria-hidden="true"></div>
 
-        <header>
-            <h1>🚨 Sahayak</h1>
-            <p>AI-Powered Disaster Assistance</p>
+    <div class="wrap">
+
+        <header class="site-header">
+            <div class="brand">
+                <span class="brand-icon" aria-hidden="true">🚨</span>
+                <div>
+                    <h1>Sahayak</h1>
+                    <p class="tagline">Real-time flood guidance, sourced and cited</p>
+                </div>
+            </div>
+            <div class="status-ticker" role="status">
+                <span class="status-dot" aria-hidden="true"></span>
+                MONITORING
+            </div>
         </header>
 
-        <main>
+        <main class="console">
 
-            <div class="card">
+            <section class="panel input-panel">
+                <div class="panel-head">
+                    <span class="panel-eyebrow">01 — READINGS</span>
+                    <h2>Check Flood Risk</h2>
+                    <p class="panel-sub">Enter current rainfall and river conditions for a location.</p>
+                </div>
 
-                <h2>Check Flood Risk</h2>
-                <p class="subtitle">
-                    Enter current rainfall and river conditions
-                </p>
+                <form id="riskForm" class="form" novalidate>
+                    <div class="field">
+                        <label for="location">Location</label>
+                        <input type="text" id="location" placeholder="e.g. Guwahati, Assam" autocomplete="off">
+                    </div>
 
-                <label>Location</label>
-                <input
-                    type="text"
-                    id="location"
-                    placeholder="Enter location"
-                >
+                    <div class="field-row">
+                        <div class="field">
+                            <label for="rainfall">Rainfall <span class="unit">mm</span></label>
+                            <input type="number" id="rainfall" placeholder="180" min="0" inputmode="decimal">
+                        </div>
+                        <div class="field">
+                            <label for="waterLevel">Water level <span class="unit">m</span></label>
+                            <input type="number" id="waterLevel" placeholder="6.5" min="0" step="0.1" inputmode="decimal">
+                        </div>
+                    </div>
 
-                <label>Rainfall (mm)</label>
-                <input
-                    type="number"
-                    id="rainfall"
-                    placeholder="e.g. 180"
-                    min="0"
-                >
+                    <button type="submit" id="submitBtn" class="btn-primary">
+                        <span class="btn-label">Check Risk</span>
+                    </button>
 
-                <label>River Water Level (m)</label>
-                <input
-                    type="number"
-                    id="waterLevel"
-                    placeholder="e.g. 6.5"
-                    min="0"
-                    step="0.1"
-                >
+                    <p class="form-note">Manually entered — reflects field or officer-reported conditions.</p>
+                </form>
+            </section>
 
-                <button onclick="checkRisk()">
-                    Check Risk
-                </button>
+            <section class="panel response-panel" id="result" data-state="idle">
 
-            </div>
+                <div class="panel-head">
+                    <span class="panel-eyebrow">02 — RESPONSE</span>
+                    <h2>Sahayak Response</h2>
+                </div>
 
+                <div class="state state-idle">
+                    <div class="idle-pulse" aria-hidden="true"></div>
+                    <p>No readings yet. Submit conditions to generate a cited safety response.</p>
+                </div>
 
-            <div id="result" class="result hidden">
+                <div class="state state-loading">
+                    <div class="spinner" aria-hidden="true"></div>
+                    <p>Consulting NDMA &amp; WHO guidance…</p>
+                </div>
 
-                <h2>🛡️ Sahayak Response</h2>
+                <div class="state state-error">
+                    <p class="error-text" id="errorText">Couldn't reach Sahayak's server. Confirm the backend is running and try again.</p>
+                </div>
 
-                <div id="risk"></div>
+                <div class="state state-done">
 
-                <h3>📍 Location</h3>
-                <p id="resultLocation"></p>
+                    <div class="gauge-block">
+                        <svg class="gauge" viewBox="0 0 200 115" aria-hidden="true">
+                            <path class="arc arc-low" d="M20,100 A80,80 0 0,1 60,30.7"></path>
+                            <path class="arc arc-med" d="M60,30.7 A80,80 0 0,1 140,30.7"></path>
+                            <path class="arc arc-high" d="M140,30.7 A80,80 0 0,1 180,100"></path>
+                            <line id="needle" class="needle" x1="100" y1="100" x2="100" y2="28"></line>
+                            <circle class="needle-hub" cx="100" cy="100" r="6"></circle>
+                        </svg>
+                        <div class="gauge-labels">
+                            <span>LOW</span><span>MED</span><span>HIGH</span>
+                        </div>
+                        <div id="riskBadge" class="risk-badge">—</div>
+                    </div>
 
-                <h3>⚠️ Reason</h3>
-                <p id="reason"></p>
+                    <div class="detail-block">
+                        <h3>Location</h3>
+                        <p id="resultLocation">—</p>
+                    </div>
 
-                <h3>🚨 Safety Actions</h3>
-                <ul id="actions"></ul>
+                    <div class="detail-block">
+                        <h3>Reason</h3>
+                        <p id="reason">—</p>
+                    </div>
 
-            </div>
+                    <div class="detail-block">
+                        <h3>Safety actions</h3>
+                        <ol id="actions" class="actions-list"></ol>
+                    </div>
+
+                </div>
+
+            </section>
 
         </main>
 
-        <footer>
-            <p>Sahayak • AI for Public Good</p>
+        <footer class="site-footer">
+            <p>Sahayak · AI for Public Good</p>
+            <p class="mono-small">Retrieval-augmented · Cited from NDMA &amp; WHO source documents</p>
         </footer>
 
     </div>
